@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>atlasIKT za OPP</title>
+<meta name="description" content="Atlas učne snovi predmeta IKT v izobraževanju oseb s posebnimi potrebami: pojmi, povezave, poskusi, učne poti in kviz.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230033A0'/%3E%3Cpath d='M12 50 32 12l20 38' fill='none' stroke='white' stroke-width='6'/%3E%3Ccircle cx='32' cy='38' r='5' fill='%23E03127'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/atlas.css">
+</head>
+<body>
+<a class="skip" href="#vsebina">Preskoči na vsebino</a>
+<header class="glava">
+  <div class="glava-vrsta">
+    <a class="znak" href="#/" aria-label="atlasIKT za OPP, na zemljevid">
+      <svg class="znak-ikona" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="10"/><path d="M12 50 32 12l20 38"/><circle cx="32" cy="38" r="5"/></svg>
+      <span class="znak-ime">atlas<b>IKT</b> <span>za OPP</span></span>
+    </a>
+    <button type="button" class="meni-gumb" id="meni-gumb" aria-expanded="false" aria-controls="glavni-meni">Meni</button>
+    <nav class="meni" id="glavni-meni" aria-label="Glavna navigacija">
+      <ul>
+        <li><a href="#/" data-nav="zemljevid">Zemljevid</a></li>
+        <li><a href="#/poti" data-nav="poti">Učne poti</a></li>
+        <li><a href="#/kviz" data-nav="kviz">Kviz</a></li>
+        <li><a href="#/kazalo" data-nav="kazalo">Kazalo</a></li>
+        <li><a href="#/liki" data-nav="liki">Učni primeri</a></li>
+        <li><a href="#/o-atlasu" data-nav="o-atlasu">O atlasu</a></li>
+      </ul>
+      <div class="orodja">
+        <a class="orodje" href="#/iskanje" data-nav="iskanje"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>Išči</a>
+        <button type="button" class="orodje" id="preseneti">Naključni pojem</button>
+        <button type="button" class="orodje" id="prikaz-gumb" aria-haspopup="dialog">Prilagodi prikaz</button>
+      </div>
+    </nav>
+  </div>
+</header>
+<p id="napoved" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+<main id="vsebina" tabindex="-1">
+  <noscript><div class="okvir"><h1>atlasIKT za OPP</h1><p>Atlas za prikaz pojmov potrebuje JavaScript. Omogočite ga v brskalniku ali odprite razširjene vodiče v mapi <a href="gradiva/">gradiva</a>.</p></div></noscript>
+</main>
+<footer class="noga">
+  <div class="noga-vrsta">
+    <p><b>atlasIKT za OPP</b><br>Atlas učne snovi predmeta IKT v izobraževanju oseb s posebnimi potrebami, UL Pedagoška fakulteta.</p>
+    <p>Napredek in nastavitve prikaza ostanejo samo v tem brskalniku. Atlas ne uporablja piškotkov, analitike ali zunanjih pisav.</p>
+    <p><a href="#/o-atlasu">O atlasu in virih</a><br><button type="button" class="besedilni" id="ponastavi-napredek">Ponastavi napredek</button></p>
+  </div>
+</footer>
+
+<dialog id="prikaz" aria-labelledby="prikaz-naslov">
+  <form method="dialog" class="prikaz-obrazec">
+    <div class="dialog-glava">
+      <h2 id="prikaz-naslov">Prilagodi prikaz</h2>
+      <button type="submit" class="zapri" aria-label="Zapri nastavitve prikaza">×</button>
+    </div>
+    <p>Nastavitve veljajo za ta atlas v tem brskalniku. Povečava brskalnika (Ctrl ali Cmd in +) deluje tudi naprej.</p>
+    <fieldset>
+      <legend>Velikost besedila</legend>
+      <div class="izbire" role="presentation">
+        <label><input type="radio" name="velikost" value="100"> 100 %</label>
+        <label><input type="radio" name="velikost" value="125"> 125 %</label>
+        <label><input type="radio" name="velikost" value="150"> 150 %</label>
+        <label><input type="radio" name="velikost" value="200"> 200 %</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Barve</legend>
+      <div class="izbire">
+        <label><input type="radio" name="tema" value="svetla"> Svetle</label>
+        <label><input type="radio" name="tema" value="temna"> Temne</label>
+        <label><input type="radio" name="tema" value="kontrast-svetel"> Visok kontrast, črno na belem</label>
+        <label><input type="radio" name="tema" value="kontrast-temen"> Visok kontrast, belo na črnem</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Branje</legend>
+      <label class="kljukica"><input type="checkbox" name="pisava"> Brezserifna pisava tudi v naslovih</label>
+      <label class="kljukica"><input type="checkbox" name="razmiki"> Večji razmiki med vrsticami, besedami in črkami</label>
+      <label class="kljukica"><input type="checkbox" name="gibanje"> Brez animacij</label>
+    </fieldset>
+    <div class="dialog-noga">
+      <button type="button" class="gumb drugotni" id="prikaz-privzeto">Privzete nastavitve</button>
+      <button type="submit" class="gumb">Končano</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="data/poglavja.js"></script>
+<script src="data/p01.js"></script>
+<script src="data/p02.js"></script>
+<script src="data/p03.js"></script>
+<script src="data/p04.js"></script>
+<script src="data/p05.js"></script>
+<script src="data/p06.js"></script>
+<script src="data/p07.js"></script>
+<script src="data/p08.js"></script>
+<script src="data/p09.js"></script>
+<script src="data/p10.js"></script>
+<script src="data/poti.js"></script>
+<script src="assets/poskusi.js"></script>
+<script src="assets/atlas.js"></script>
+</body>
+</html>
